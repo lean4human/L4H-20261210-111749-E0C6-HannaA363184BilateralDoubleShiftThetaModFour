@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111749-E0C6-HannaA363184BilateralDoubleShiftThetaModFour",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n\\in\\mathbb{Z}[[x]]$ have $a(0)=1$ and satisfy Hanna’s bilateral generating-function equation coefficientwise.\n\n$$\n4=\\sum_{j\\in\\mathbb{Z}}(-1)^j x^j\\bigl(4A(x)+x^{2j-1}\\bigr)^{j+1}.\n$$\n\nHanna conjectured that $A(x)\\equiv\\theta_3(x^2)\\pmod{4}$, where $\\theta_3(q)=\\sum_{k\\in\\mathbb{Z}}q^{k^2}$. Equivalently, prove that for every integer $n\\ge1$ the following hold.\n\n$$\n\\begin{aligned}\na(n)\\equiv 2\\pmod{4}\n  &\\iff \\exists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2,\\\\\na(n)\\equiv 0\\pmod{4}\n  &\\iff \\nexists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2.\n\\end{aligned}\n$$\n\nIn particular, the COMMENTS clause giving $a(n)\\equiv 0\\pmod{4}$ when $\\lfloor n/2\\rfloor$ is not a square follows from this classification.",
+          "title": "Hanna’s OEIS A363184 conjecture on the bilateral theta congruence modulo four",
+          "value": "The congruence reduces every positive-degree coefficient of an implicitly defined bilateral series modulo four to a test for twice a positive square."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge0}a(n)x^n\\in\\mathbb{Z}[[x]]$，其常数项为 $a(0)=1$，并逐系数满足 Hanna 的双边生成函数方程。\n\n$$\n4=\\sum_{j\\in\\mathbb{Z}}(-1)^j x^j\\bigl(4A(x)+x^{2j-1}\\bigr)^{j+1}.\n$$\n\nHanna 猜想 $A(x)\\equiv\\theta_3(x^2)\\pmod{4}$，其中 $\\theta_3(q)=\\sum_{k\\in\\mathbb{Z}}q^{k^2}$。等价地，证明对每个整数 $n\\ge1$ 都有以下结论。\n\n$$\n\\begin{aligned}\na(n)\\equiv 2\\pmod{4}\n  &\\iff \\exists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2,\\\\\na(n)\\equiv 0\\pmod{4}\n  &\\iff \\nexists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2.\n\\end{aligned}\n$$\n\n特别地，若 $\\lfloor n/2\\rfloor$ 不是完全平方数，则 $a(n)\\equiv0\\pmod{4}$，这正是原条目 COMMENTS 栏所述的零余数情形。",
+          "title": "Hanna 的 OEIS A363184 双边生成函数模 4 的 θ₃ 同余猜想",
+          "value": "这条同余把由双边方程隐式定义的所有正次系数的模 4 余数化为一个判定：次数是否为正整数平方的两倍。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363184, NAME and FORMULA (1) for the equation with exponent 2n−1, EXAMPLE for a(0)=1, and the sole COMMENTS paragraph beginning “Conjecture: g.f. A(x) == theta_3(x^2) (mod 4)”.",
+        "path": "README.md",
+        "prior_credit": "TrureTuring contributors proved Hanna’s full congruence for the coefficientwise interpretation at 1161e97e2525bf5f234321685d4420c8c52f30a4. The registered hanna_conjecture provides the complete positive-degree coefficient classification, and generating_equation and generating_unique identify the normalized integral series.",
+        "revision": "7930e54a1b7e197d170867da121bf28fa57160c2",
+        "sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d"
+      },
+      "state": "preparing",
+      "target_digest": "2ffb3f02af26420e9a37af55fe2d1492b013c3a1e56a380d5a54c800d4a86a07"
+    }
+  }
 }
