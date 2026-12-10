@@ -24,6 +24,30 @@
           "value": "这条同余把由双边方程隐式定义的所有正次系数的模 4 余数化为一个判定：次数是否为正整数平方的两倍。"
         }
       },
+      "review": {
+        "boundary_cases": "At degree 0 the equation reduces to 4 = 4a(0). The j = 0 and j = −1 Laurent contributions cancel. The classification begins at n = 1, where the coefficient residue is zero even though the floor is the square zero.",
+        "correspondence": {
+          "conclusion": "At positive degrees the theta coefficient equals 2 exactly at twice a positive square and 0 otherwise. Since the constant coefficient is already 1, the two biconditionals recover the full original congruence.",
+          "correspondence": "For a positive index write j = m+1. For j = −m−2, factor x raised to 2j−1 from the binomial before taking its negative power. The resulting cases are exactly those of a363184BilateralTerm.",
+          "definitions": "The summation index is integral. After canceling the degree minus one monomials, both tails are in the integer formal power series ring. The negative tail is defined using the inverse of a series with unit constant term 1.",
+          "hypotheses": "The argument ranges over integral formal power series with constant term 1 and requires the coefficient of the bilateral equation at every natural degree, represented by the closed window from −N−2 to N.",
+          "reviewer": "site-review-LEO84KFgZo1efZ7sg8SUKNOCkvbTnblWynt4GAWk8N8",
+          "scope": "Hanna’s floor-nonsquare clause follows in one direction from the residue classification. A363104 changes the shift and theta argument and has its own queue entry. Other displayed formulas in A363184 are stated as identities.",
+          "source_statement": "OEIS A363184 NAME and FORMULA (1) fix the bilateral recurrence with inner exponent 2j−1. EXAMPLE begins with 1. The sole COMMENTS paragraph conjectures the theta congruence at x squared modulo four."
+        },
+        "dependencies": "The frozen target imports Mathlib power series inverse and integer intervals, using invOfUnit and the inclusive Finset.Icc. The pinned TrureTuring uniqueness and classification declarations apply at the later proof stage.",
+        "domains": "The series coefficients and bilateral index are integers. Coefficient degrees are natural numbers, and a positive natural square witness is equivalent to the positive integer witness in the prose.",
+        "evidence": {
+          "audit_sha256": "845ce6c69432b4ca39f63b898dc34c410aa8cb14b608cc6647b42bf83fe92d8f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1bc94144e5e487a69ed2d35dfeb875f5c7151493619e3c8567cd4b2b5b1b9d7"
+        },
+        "nonvacuity": "At the fixed upstream revision, generating_equation provides an integral series with constant coefficient 1 satisfying every finite coefficient equation. The normalized hypotheses have an actual witness.",
+        "preparer": "site-publication-7930e54a1b7e197d170867da121bf28fa57160c2",
+        "reviewer": "site-review-LEO84KFgZo1efZ7sg8SUKNOCkvbTnblWynt4GAWk8N8",
+        "source_sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d",
+        "target_digest": "2ffb3f02af26420e9a37af55fe2d1492b013c3a1e56a380d5a54c800d4a86a07"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "7930e54a1b7e197d170867da121bf28fa57160c2",
         "sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ffb3f02af26420e9a37af55fe2d1492b013c3a1e56a380d5a54c800d4a86a07"
     }
   }
