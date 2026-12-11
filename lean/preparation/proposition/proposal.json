@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n\\in\\mathbb{Z}[[x]]$ have $a(0)=1$ and satisfy Hanna’s bilateral generating-function equation coefficientwise.\n\n$$\n4=\\sum_{j\\in\\mathbb{Z}}(-1)^j x^j\\bigl(4A(x)+x^{2j-1}\\bigr)^{j+1}.\n$$",
+      "id": "integral-normalized-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ, constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=0,-1$, cancel the terms $x^{-1}$ and $-x^{-1}$, so their contributions are $B_0(A)=4A$ and $B_{-1}(A)=0$. For $j\\ge1$, let $B_j(A)$ be the displayed summand. For $j=-m-2$ with $m\\ge0$, use",
+      "id": "laurent-cancellation",
+      "lean_fragment": "if j = 0 then\n    4 * A\n  else if j = -1 then\n    0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=0,-1$, cancel the terms $x^{-1}$ and $-x^{-1}$, so their contributions are $B_0(A)=4A$ and $B_{-1}(A)=0$. For $j\\ge1$, let $B_j(A)$ be the displayed summand. For $j=-m-2$ with $m\\ge0$, use",
+      "id": "positive-index-summand",
+      "lean_fragment": "else if 0 < j then\n    let m := j.toNat - 1\n    (-1) ^ (m + 1) * X ^ (m + 1) * (4 * A + X ^ (2 * m + 1)) ^ (m + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j=0,-1$, cancel the terms $x^{-1}$ and $-x^{-1}$, so their contributions are $B_0(A)=4A$ and $B_{-1}(A)=0$. For $j\\ge1$, let $B_j(A)$ be the displayed summand. For $j=-m-2$ with $m\\ge0$, use\n\n$$\nB_{-m-2}(A)=(-1)^{m+2}x^{2m^2+6m+3}\n  (1+4A(x)x^{2m+5})^{-(m+1)}.\n$$\n\nHere the inverse is the formal power series inverse of a series with constant coefficient $1$. In degree $N\\ge0$, the equation means $[x^N]4=[x^N]\\sum_{j=-N-2}^{N}B_j(A)$. A positive-index term starts at degree at least $j$, and $B_{-m-2}(A)$ starts at degree at least $2m^2+6m+3\\ge m+1$. Thus the window includes every possible contribution.",
+      "id": "negative-index-summand",
+      "lean_fragment": "let m := (-j - 2).toNat\n    (-1) ^ (m + 2) * X ^ (2 * m ^ 2 + 6 * m + 3) *\n      invOfUnit (1 + 4 * A * X ^ (2 * m + 5)) 1 ^ (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here the inverse is the formal power series inverse of a series with constant coefficient $1$. In degree $N\\ge0$, the equation means $[x^N]4=[x^N]\\sum_{j=-N-2}^{N}B_j(A)$. A positive-index term starts at degree at least $j$, and $B_{-m-2}(A)$ starts at degree at least $2m^2+6m+3\\ge m+1$. Thus the window includes every possible contribution.",
+      "id": "coefficient-equation",
+      "lean_fragment": "∀ N : ℕ, coeff N (4 : PowerSeries ℤ) =\n      coeff N (∑ j ∈ Finset.Icc (-(N : ℤ) - 2) N, a363184BilateralTerm A j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that $A(x)\\equiv\\theta_3(x^2)\\pmod{4}$, where $\\theta_3(q)=\\sum_{k\\in\\mathbb{Z}}q^{k^2}$. Equivalently, prove that for every integer $n\\ge1$ the following hold.\n\n$$\n\\begin{aligned}\na(n)\\equiv 2\\pmod{4}\n  &\\iff \\exists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2,\\\\",
+      "id": "theta-and-twice-square",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n      (coeff n A % 4 = 2 ↔ ∃ k : ℕ, 0 < k ∧ n = 2 * k ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 0\\pmod{4}\n  &\\iff \\nexists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2.\n\\end{aligned}\n$$\n\nIn particular, the COMMENTS clause giving $a(n)\\equiv 0\\pmod{4}$ when $\\lfloor n/2\\rfloor$ is not a square follows from this classification.",
+      "id": "zero-residue-and-floor",
+      "lean_fragment": "(coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, 0 < k ∧ n = 2 * k ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7930e54a1b7e197d170867da121bf28fa57160c2",
+  "reading": {
+    "en": {
+      "contribution": "The target turns the bilateral equation into a finite equation in each degree after a Laurent cancellation and states both residue biconditionals for every positive coefficient of every normalized solution.",
+      "credit": "Paul D. Hanna states the conjecture in OEIS A363184 COMMENTS. The author line dates the entry to 20 May 2023. TrureTuring contributors later supply the fixed formal solution and the existence and uniqueness results.",
+      "motivation": "The defining equation couples all integer summation indices, yet the proposed reduction says the coefficient residue can be read directly from the positive doubled-square indices.",
+      "statement": "Let $A(x)=\\sum_{n\\ge0}a(n)x^n\\in\\mathbb{Z}[[x]]$ have $a(0)=1$ and satisfy Hanna’s bilateral generating-function equation coefficientwise.\n\n$$\n4=\\sum_{j\\in\\mathbb{Z}}(-1)^j x^j\\bigl(4A(x)+x^{2j-1}\\bigr)^{j+1}.\n$$\n\nHanna conjectured that $A(x)\\equiv\\theta_3(x^2)\\pmod{4}$, where $\\theta_3(q)=\\sum_{k\\in\\mathbb{Z}}q^{k^2}$. Equivalently, prove that for every integer $n\\ge1$ the following hold.\n\n$$\n\\begin{aligned}\na(n)\\equiv 2\\pmod{4}\n  &\\iff \\exists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2,\\\\\na(n)\\equiv 0\\pmod{4}\n  &\\iff \\nexists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2.\n\\end{aligned}\n$$\n\nIn particular, the COMMENTS clause giving $a(n)\\equiv 0\\pmod{4}$ when $\\lfloor n/2\\rfloor$ is not a square follows from this classification.",
+      "title": "Hanna’s OEIS A363184 conjecture on the bilateral theta congruence modulo four"
+    },
+    "zh": {
+      "contribution": "抵消两项的一次负幂后，对每个次数取有限个可能有贡献的求和项。Lean 目标刻画任一归一化解的所有正次系数余数，给出两条充要条件。",
+      "credit": "Paul D. Hanna 在 OEIS A363184 的 COMMENTS 中提出猜想。AUTHOR 栏所载条目日期为 2023 年 5 月 20 日。后续形式化解答及归一化解的存在唯一性归功于 TrureTuring 贡献者。",
+      "motivation": "双边方程的求和指标遍及所有整数，而 Hanna 猜想每个正次系数的模四余数只由次数是否为正整数平方的两倍决定。",
+      "statement": "设 $A(x)=\\sum_{n\\ge0}a(n)x^n\\in\\mathbb{Z}[[x]]$，其常数项为 $a(0)=1$，并逐系数满足 Hanna 的双边生成函数方程。\n\n$$\n4=\\sum_{j\\in\\mathbb{Z}}(-1)^j x^j\\bigl(4A(x)+x^{2j-1}\\bigr)^{j+1}.\n$$\n\nHanna 猜想 $A(x)\\equiv\\theta_3(x^2)\\pmod{4}$，其中 $\\theta_3(q)=\\sum_{k\\in\\mathbb{Z}}q^{k^2}$。等价地，证明对每个整数 $n\\ge1$ 都有以下结论。\n\n$$\n\\begin{aligned}\na(n)\\equiv 2\\pmod{4}\n  &\\iff \\exists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2,\\\\\na(n)\\equiv 0\\pmod{4}\n  &\\iff \\nexists\\,k\\in\\mathbb{Z}_{>0},\\ n=2k^2.\n\\end{aligned}\n$$\n\n特别地，若 $\\lfloor n/2\\rfloor$ 不是完全平方数，则 $a(n)\\equiv0\\pmod{4}$，这正是原条目 COMMENTS 栏所述的零余数情形。",
+      "title": "Hanna 的 OEIS A363184 双边生成函数模 4 的 θ₃ 同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111749-E0C6-HannaA363184BilateralDoubleShiftThetaModFour",
+  "review_scope": {
+    "boundary_cases": "At degree 0 the equation reduces to 4 = 4a(0). The j = 0 and j = −1 Laurent contributions cancel. The classification begins at n = 1, where the coefficient residue is zero even though the floor is the square zero.",
+    "correspondence": {
+      "conclusion": "At positive degrees the theta coefficient equals 2 exactly at twice a positive square and 0 otherwise. Since the constant coefficient is already 1, the two biconditionals recover the full original congruence.",
+      "correspondence": "For a positive index write j = m+1. For j = −m−2, factor x raised to 2j−1 from the binomial before taking its negative power. The resulting cases are exactly those of a363184BilateralTerm.",
+      "definitions": "The summation index is integral. After canceling the degree minus one monomials, both tails are in the integer formal power series ring. The negative tail is defined using the inverse of a series with unit constant term 1.",
+      "hypotheses": "The argument ranges over integral formal power series with constant term 1 and requires the coefficient of the bilateral equation at every natural degree, represented by the closed window from −N−2 to N.",
+      "reviewer": "site-review-LEO84KFgZo1efZ7sg8SUKNOCkvbTnblWynt4GAWk8N8",
+      "scope": "Hanna’s floor-nonsquare clause follows in one direction from the residue classification. A363104 changes the shift and theta argument and has its own queue entry. Other displayed formulas in A363184 are stated as identities.",
+      "source_statement": "OEIS A363184 NAME and FORMULA (1) fix the bilateral recurrence with inner exponent 2j−1. EXAMPLE begins with 1. The sole COMMENTS paragraph conjectures the theta congruence at x squared modulo four."
+    },
+    "dependencies": "The frozen target imports Mathlib power series inverse and integer intervals, using invOfUnit and the inclusive Finset.Icc. The pinned TrureTuring uniqueness and classification declarations apply at the later proof stage.",
+    "domains": "The series coefficients and bilateral index are integers. Coefficient degrees are natural numbers, and a positive natural square witness is equivalent to the positive integer witness in the prose.",
+    "nonvacuity": "At the fixed upstream revision, generating_equation provides an integral series with constant coefficient 1 satisfying every finite coefficient equation. The normalized hypotheses have an actual witness.",
+    "preparer": "site-publication-7930e54a1b7e197d170867da121bf28fa57160c2",
+    "reviewer": "site-review-LEO84KFgZo1efZ7sg8SUKNOCkvbTnblWynt4GAWk8N8",
+    "source_sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d",
+    "target_digest": "2ffb3f02af26420e9a37af55fe2d1492b013c3a1e56a380d5a54c800d4a86a07"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363184, NAME and FORMULA (1) for the equation with exponent 2n−1, EXAMPLE for a(0)=1, and the sole COMMENTS paragraph beginning “Conjecture: g.f. A(x) == theta_3(x^2) (mod 4)”.",
+    "path": "README.md",
+    "prior_credit": "TrureTuring contributors proved Hanna’s full congruence for the coefficientwise interpretation at 1161e97e2525bf5f234321685d4420c8c52f30a4. The registered hanna_conjecture provides the complete positive-degree coefficient classification, and generating_equation and generating_unique identify the normalized integral series.",
+    "revision": "7930e54a1b7e197d170867da121bf28fa57160c2",
+    "sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d"
+  },
+  "source_digest": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d",
+  "sources": {
+    "README.md": {
+      "sha256": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.Data.Int.Interval\n\nopen PowerSeries\nopen scoped BigOperators\n\n-- The two terms of degree minus one cancel before taking coefficients.\nnoncomputable def a363184BilateralTerm (A : PowerSeries ℤ) (j : ℤ) : PowerSeries ℤ :=\n  if j = 0 then\n    4 * A\n  else if j = -1 then\n    0\n  else if 0 < j then\n    let m := j.toNat - 1\n    (-1) ^ (m + 1) * X ^ (m + 1) * (4 * A + X ^ (2 * m + 1)) ^ (m + 2)\n  else\n    let m := (-j - 2).toNat\n    (-1) ^ (m + 2) * X ^ (2 * m ^ 2 + 6 * m + 3) *\n      invOfUnit (1 + 4 * A * X ^ (2 * m + 5)) 1 ^ (m + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →\n    (∀ N : ℕ, coeff N (4 : PowerSeries ℤ) =\n      coeff N (∑ j ∈ Finset.Icc (-(N : ℤ) - 2) N, a363184BilateralTerm A j)) →\n    ∀ n : ℕ, 1 ≤ n →\n      (coeff n A % 4 = 2 ↔ ∃ k : ℕ, 0 < k ∧ n = 2 * k ^ 2) ∧\n      (coeff n A % 4 = 0 ↔ ¬ ∃ k : ℕ, 0 < k ∧ n = 2 * k ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "2ffb3f02af26420e9a37af55fe2d1492b013c3a1e56a380d5a54c800d4a86a07"
+  },
+  "target_id": "proposition"
+}

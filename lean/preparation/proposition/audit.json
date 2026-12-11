@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant coefficient is kept at degree zero and is already the theta constant.",
+      "clause": "integral-normalized-series",
+      "conclusion": "The subsequent implications concern each normalized series satisfying the recurrence.",
+      "definitions": "The function a sends each natural degree n to the integer coefficient coeff n A.",
+      "dependencies": "Mathlib PowerSeries and constantCoeff directly encode the series ring and a(0).",
+      "hypotheses": "The constant coefficient is fixed to 1 before imposing all coefficient equations.",
+      "nonvacuity": "The upstream generating_equation produces a series meeting normalization and recurrence.",
+      "quantifiers": "The binder covers every univariate formal power series with integer coefficients.",
+      "scope_and_credit": "The integral sequence is Hanna’s A363184 and EXAMPLE explicitly starts at 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All negative-degree contributions in the bilateral equation vanish in this pair.",
+      "clause": "laurent-cancellation",
+      "conclusion": "Their aggregate is 4A, so the adjusted values 4A and 0 preserve that sum.",
+      "definitions": "The raw j = 0 term is 4A + x⁻¹ and the raw j = −1 term is −x⁻¹.",
+      "dependencies": "The target expresses the adjusted contributions as cases in the formal series ring.",
+      "hypotheses": "The raw terms are paired before extracting any nonnegative coefficient of the now regular sum.",
+      "nonvacuity": "The cancellation holds for every integral A, including the pinned normalized series.",
+      "quantifiers": "The index j runs over the integers, and these branches cover exactly 0 and −1.",
+      "scope_and_credit": "The cancellation interprets Hanna’s displayed FORMULA (1) coefficientwise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first positive index j = 1 has m = 0, inner exponent 1, and outer exponent 2.",
+      "clause": "positive-index-summand",
+      "conclusion": "The branch is the displayed positive summand, and its factor X to the power j gives order at least j.",
+      "definitions": "Substitution gives 2j−1 = 2m+1 and j+1 = m+2, with sign (−1) to the power m+1.",
+      "dependencies": "The branch uses multiplication and natural powers in the same formal power series ring.",
+      "hypotheses": "The positive-index branch ensures the conversion to a natural exponent is exact.",
+      "nonvacuity": "The index j = 1 belongs to this branch, and normalization gives its binomial constant term 4.",
+      "quantifiers": "For every integer j at least 1 there is a unique natural m with j = m+1.",
+      "scope_and_credit": "The exponent 2j−1 is fixed by A363184 NAME and FORMULA (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = −2, the power of x is 3 and the reciprocal factor has exponent 1.",
+      "clause": "negative-index-summand",
+      "conclusion": "The sign is the parity of m+2, and the power of x is −m−2+(2m+5)(m+1) = 2m²+6m+3.",
+      "definitions": "Write the binomial as x^(−2m−5) times the unit series 1+4A(x)x^(2m+5). Raising it to −(m+1) gives the reciprocal of the unit series to the power m+1.",
+      "dependencies": "The Mathlib inverse at constant unit 1 implements the reciprocal inside the integer series ring.",
+      "hypotheses": "Since m is nonnegative, the power 2m+5 is positive and the series inverted by invOfUnit has constant term 1.",
+      "nonvacuity": "The unit series has a formal inverse for every input A and for every natural m.",
+      "quantifiers": "For every integer j at most −2 the natural parameter is m = −j−2.",
+      "scope_and_credit": "The rewritten branch comes from Hanna’s FORMULA (1) in the stated formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the window is [−2,0]. The negative-index degree bounds leave precisely 4a(0) on the right.",
+      "clause": "coefficient-equation",
+      "conclusion": "Terms with j > N or j < −N−2 have zero coefficient in degree N, giving the stated finite equation.",
+      "definitions": "The inclusive Finset.Icc has endpoints −N−2 and N, and coeff N extracts the same degree on each side.",
+      "dependencies": "The equation uses Mathlib coeff and the integer interval. Upstream bilateralTerm_coeff_eq_zero records the support property.",
+      "hypotheses": "Each positive-index term has order at least j. At j = −m−2 the order is at least 2m²+6m+3 ≥ m+1.",
+      "nonvacuity": "The fixed upstream generating_equation attests that all of the finite equations hold for one series.",
+      "quantifiers": "The equation holds for every natural degree N. Its finite sum uses signed integer indices.",
+      "scope_and_credit": "This is the formal coefficientwise reading of the bilateral equality in Hanna’s NAME and FORMULA (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the theta coefficient is 1. The least positive supported degree is 2.",
+      "clause": "theta-and-twice-square",
+      "conclusion": "At positive degree the theta coefficient is 2 exactly for n = 2k² with k positive, from the pair ±k.",
+      "definitions": "The theta series sums q to the power k squared over all integers k. Replacing q by x² doubles each degree.",
+      "dependencies": "Integer remainder by the positive modulus 4 expresses congruence. The pinned mod_four_identity concerns theta at x².",
+      "hypotheses": "The conclusion assumes that A is a normalized integral solution of the full coefficient equation.",
+      "nonvacuity": "The support side occurs at n = 2, and generating_equation provides a series satisfying the hypotheses.",
+      "quantifiers": "Each positive integer degree is a natural n with 1 ≤ n. Positive natural and integer witnesses coincide.",
+      "scope_and_credit": "Hanna states the full generating-function congruence and also the forward consequence from twice-square membership.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the floor is 0, a square. The full theta classification still yields zero in that degree.",
+      "clause": "zero-residue-and-floor",
+      "conclusion": "The coefficient is zero modulo four exactly off the doubled-square support. In particular, the original nonsquare-floor hypothesis implies zero residue.",
+      "definitions": "Natural division n/2 is the floor of n/2 for these nonnegative indices. A square may include 0.",
+      "dependencies": "Integer remainder expresses residue zero, and the fixed hanna_conjecture_floor states the derived direction.",
+      "hypotheses": "If the floor is nonsquare then there is no positive k with n = 2k², since such an n gives floor equal to k².",
+      "nonvacuity": "For n = 6 the floor is 3, so the floor condition occurs, and the pinned normalized series witnesses the hypotheses.",
+      "quantifiers": "The residue zero equivalence is stated at every positive n and negates exactly the positive square witness.",
+      "scope_and_credit": "The floor statement appears within Hanna’s sole COMMENTS conjecture paragraph and follows from its theta clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1bc94144e5e487a69ed2d35dfeb875f5c7151493619e3c8567cd4b2b5b1b9d7",
+  "repository": "lean4human/L4H-20261210-111749-E0C6-HannaA363184BilateralDoubleShiftThetaModFour",
+  "reviewer_operation": "site-review-LEO84KFgZo1efZ7sg8SUKNOCkvbTnblWynt4GAWk8N8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A363184 NAME and FORMULA (1) give the bilateral double shift, and OFFSET and EXAMPLE fix the nonnegative degrees and a(0)=1. Laurent cancellation and the formal unit inverse preserve every coefficient and give the exact finite windows. The sole conjecture in COMMENTS is the full theta congruence at x² modulo four. The constant term and both positive-degree biconditionals recover that congruence. The nonsquare-floor clause follows in the direction written. FORMULA (2)–(5), the A359670 coefficient expression, and the sample computations are presented as identities or data. A363104 is a separate conjecture with exponent j−1 and theta argument x.",
+  "source_digest": "68ce1606ac6f2f6447c889bc4a5a6a921704023a822cfb858bdbf659f0b8af5d",
+  "target_id": "proposition"
+}
